@@ -13,10 +13,11 @@ async function loadAll(){
 function render(){
   const all=kbAll(), L=logs;
   const done=L.filter(l=>l.found===true||l.found===false), found=done.filter(l=>l.found).length, up=L.filter(l=>l.fb==="up").length, dn=L.filter(l=>l.fb==="down").length;
-  const gaps=L.filter(l=>(l.found===false||l.fb==="down")&&!l.resolved);
+  const gaps=L.filter(l=>(l.found===false||l.fb==="down")&&!l.resolved&&l.cat!=="無關");
+  const off=L.filter(l=>l.cat==="無關").length;
   const stale=all.filter(k=>!k.checked||(Date.now()-new Date(k.checked+"T00:00:00").getTime())/864e5>STALE_DAYS).length;
   const added=all.filter(k=>k.edited).length;
-  const st=[[all.length+" 筆",`知識條目（後台新增／修改 ${added} 筆）`,null],[L.length+" 則","學生提問總數",null],[pct(found,done.length)+"%","AI 找得到答案的比例",pct(found,done.length)],[pct(up,up+dn)+"%",`滿意度（👍 ${up}／👎 ${dn}）`,pct(up,up+dn)],[gaps.length+" 則","待補知識缺口",null],[stale+" 筆",`超過 ${STALE_DAYS} 天未查核`,null]];
+  const st=[[all.length+" 筆",`知識條目（後台新增／修改 ${added} 筆）`,null],[L.length+" 則","學生提問總數",null],[pct(found,done.length)+"%","AI 找得到答案的比例",pct(found,done.length)],[pct(up,up+dn)+"%",`滿意度（👍 ${up}／👎 ${dn}）`,pct(up,up+dn)],[gaps.length+" 則","待補知識缺口",null],[off+" 則","與東華無關的提問（已婉拒）",null],[stale+" 筆",`超過 ${STALE_DAYS} 天未查核`,null]];
   $("#stats").innerHTML=st.map(([b,s,p])=>`<div class="stat"><b>${esc(b)}</b><span>${esc(s)}</span>${p===null?"":`<div class="bar"><i style="width:${p}%"></i></div>`}</div>`).join("");
   const cc=CATS.map(c=>[c,L.filter(l=>l.cat===c).length]).sort((a,b)=>b[1]-a[1]); const mx=Math.max(1,...cc.map(x=>x[1]));
   $("#cats").innerHTML=L.length?cc.map(([c,n])=>`<div class="row"><span>${esc(c)}</span><div class="tr"><i style="width:${n/mx*100}%"></i></div><em>${n} 則 (${pct(n,L.length)}%)</em></div>`).join(""):'<p class="empty">還沒有提問紀錄。到學生端問幾個問題就會出現。</p>';

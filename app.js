@@ -39,7 +39,7 @@ async function feedback(logId,v){if(!sb||!logId)return;try{await sb.rpc("set_fee
 
 function decorate(d,r,logId){
   const box=document.createElement("div");box.className="meta";
-  if(!r.found){d.classList.add("gap");const p=document.createElement("div");p.textContent="📝 你的問題已記錄，管理員會補充這部分資料。";box.appendChild(p)}
+  if(r.found===false){d.classList.add("gap");const p=document.createElement("div");p.textContent="📝 你的問題已記錄，管理員會補充這部分資料。";box.appendChild(p)}
   const refs=(r.refs||[]).map(i=>kbAll().find(k=>k.id===i)).filter(Boolean);
   if(refs.length){const row=document.createElement("div");row.className="r";row.innerHTML='<span class="lb">資料來源：</span>';for(const k of refs){const b=document.createElement("button");b.type="button";b.className="pill";b.textContent="📎 "+k.t;b.onclick=()=>showRef(k.id);row.appendChild(b)}box.appendChild(row)}
   const fus=(r.followups||[]).filter(x=>typeof x==="string").slice(0,3);
