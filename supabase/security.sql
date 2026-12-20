@@ -130,3 +130,7 @@ Pharmacy staff mostly speak only Chinese; Google Translate helps.','https://site
 • Contract: write down how electricity, water, internet and management fees are charged; stamp across page joins on multi-page contracts
 • Disputes: bring your contract to the Student Life Section of the Office of Student Affairs','https://announce.ndhu.edu.tw/message_6/1680138265/112.03.29%E6%A0%A1%E5%A4%96%E7%A7%9F%E5%B1%8B%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A0%85.pdf',array['全體']::text[],'2026-12-15',false)
 on conflict (id) do nothing;
+
+-- 伺服器端（Edge Function）用的 service_role 也要明確授權，新專案不會自動給
+grant usage on schema public to service_role;
+grant select, insert, update, delete on public.kb, public.logs, public.admins to service_role;
