@@ -1,6 +1,6 @@
 /* 學生端程式（獨立成檔，讓網頁可以用嚴格的內容安全政策 CSP） */
 {
-const CHIPS=["加退選和初選差在哪？","畢業要修幾學分？我是馬來西亞中五生","我可以打工嗎？一週幾小時？","How do I get from Hualien station to campus?","志學街有什麼素食？","生病要去哪裡看醫生？"];
+const CHIPS=["加退選和初選差在哪？","畢業要修幾學分？我是馬來西亞中五生","我可以打工嗎？一週幾小時？","How do I get from Hualien station to campus?","志學街有什麼素食？","生病要去哪裡看醫生？","大一僑生有什麼獎學金？"];
 const AI_ON = !!sb;
 if (AI_ON) { $("#mode").textContent = "AI 已連線 · Gemini 依東華知識庫回答"; $("#dot").classList.add("on"); }
 
